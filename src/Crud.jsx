@@ -30,7 +30,7 @@ export default function Crud({filter,beforeDelete,title,table,order,fields,empty
   <div className="grid gap-3 md:grid-cols-2">{rows.map(r=><div key={r.id} className="card flex gap-3"><div className="flex-1 min-w-0">{render(r,save)}</div>
    <div className="flex flex-col gap-1"><button className="btn2" onClick={()=>open(r)}><Pencil size={16}/></button><button className="btn2 !text-rose-500" onClick={()=>del(r.id,()=>beforeDelete?.(r))}><Trash2 size={16}/></button></div></div>)}</div>}
   {form&&<div className="fixed inset-0 z-40 flex items-end md:items-center justify-center bg-slate-900/30 p-2" onClick={()=>setForm(null)}>
-   <form onSubmit={submit} onClick={e=>e.stopPropagation()} className="card w-full max-w-md max-h-[90vh] overflow-auto space-y-3">
+   <form onSubmit={submit} onClick={e=>e.stopPropagation()} className="card sheet w-full max-w-md max-h-[90vh] overflow-auto space-y-3">
     <div className="flex justify-between"><b>{form.id?'ویرایش':'افزودن'} {title}</b><button type="button" onClick={()=>setForm(null)}><X/></button></div>
     {fields.map(f=><label key={f.k} className="block text-sm"><span className="text-slate-500">{f.label}</span><Field f={f} v={form[f.k]} on={v=>setForm({...form,[f.k]:v})}/></label>)}
     <button className="btn w-full">ذخیره</button></form></div>}

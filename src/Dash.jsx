@@ -1,10 +1,12 @@
-import {useEffect,useState} from 'react'
+import {useCallback,useEffect,useState} from 'react'
 import {BarChart,Bar,XAxis,YAxis,Tooltip,ResponsiveContainer,CartesianGrid} from 'recharts'
 import {runsOn,sb,today,fa,DAYS,daysLeft,mins} from './lib'
 import {BodyChart} from './pages'
 import {SportProgress} from './Track'
 const get=async t=>(await sb.from(t).select('*')).data||[]
-export function useAll(){const[d,s]=useState(null);useEffect(()=>{Promise.all(['activities','homework','exams','workouts','body_metrics'].map(get)).then(([a,h,e,w,b])=>s({a,h,e,w,b}))},[]);return d}
+export function useData(){const[d,s]=useState(null),load=useCallback(()=>Promise.all(['activities','homework','exams','workouts','body_metrics'].map(get)).then(([a,h,e,w,b])=>s({a,h,e,w,b})),[])
+ useEffect(()=>{load();const f=()=>document.visibilityState==='visible'&&load();document.addEventListener('visibilitychange',f);window.addEventListener('focus',f);return()=>{document.removeEventListener('visibilitychange',f);window.removeEventListener('focus',f)}},[load]);return{d,s,load}}
+export const useAll=()=>useData().d
 const Stat=({l,v,c='text-violet-600'})=><div className="card"><div className="text-sm text-slate-500">{l}</div><div className={`text-2xl font-bold ${c}`}>{v}</div></div>
 const nf=n=>new Intl.NumberFormat('fa').format(n)
 function StatsMain(){
