@@ -1,13 +1,14 @@
 import {useEffect,useState} from 'react'
-import {Menu,Home,CalendarClock,BookOpen,GraduationCap,Dumbbell,Ruler,BarChart3,Settings as Cog} from 'lucide-react'
+import {Sparkles,Menu,Home,CalendarClock,BookOpen,GraduationCap,Dumbbell,Ruler,BarChart3,Settings as Cog} from 'lucide-react'
 import {sb,notifs,today,slogan,runsOn} from './lib'
 import Bell from './Bell'
 import {Homework,Exams,Workouts,Body} from './pages'
 import {Schedule} from './Week'
+import Assistant from './Assistant'
 import {Stats} from './Dash'
 import {Dashboard} from './Home'
 import {Auth,SettingsPage} from './Auth'
-const NAV=[['home','خانه',Home,Dashboard],['schedule','برنامه',CalendarClock,Schedule],['homework','تکالیف',BookOpen,Homework],['exams','امتحانات',GraduationCap,Exams],['workout','ورزش',Dumbbell,Workouts],['body','قد و وزن',Ruler,Body],['stats','آمار',BarChart3,Stats],['settings','تنظیمات',Cog,SettingsPage]]
+const NAV=[['home','خانه',Home,Dashboard],['schedule','برنامه',CalendarClock,Schedule],['homework','تکالیف',BookOpen,Homework],['exams','امتحانات',GraduationCap,Exams],['workout','ورزش',Dumbbell,Workouts],['body','قد و وزن',Ruler,Body],['stats','آمار',BarChart3,Stats],['ai','دستیار',Sparkles,Assistant],['settings','تنظیمات',Cog,SettingsPage]]
 const MAIN=['home','schedule','homework','workout']
 export default function App(){
  const[s,setS]=useState(undefined),[p,setP]=useState('home'),[t,setT]=useState(null),[more,setMore]=useState(false)
