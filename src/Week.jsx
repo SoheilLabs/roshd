@@ -1,7 +1,7 @@
 import {useState} from 'react'
 import {ChevronRight,ChevronLeft,X,Pencil,Trash2,Plus,ZoomIn,ZoomOut} from 'lucide-react'
 import {useTable,today,isoOf,addDays,weekStart,jl,g2j,j2g,runsOn} from './lib'
-const nf=new Intl.NumberFormat('fa'),WD=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'],AB=['ش','ی','د','س','چ','پ','ج'],H=52
+const nf=new Intl.NumberFormat('fa'),WD=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'],AB=['ش','ی','د','س','چ','پ','ج'],H=40
 const P=s=>s?s.slice(0,5).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):''
 const CATS=['بیدار شدن','صبحانه','مدرسه','ناهار','استراحت','مطالعه','ورزش','خواب','سایر'],COL={'مطالعه':'#8b5cf6','ورزش':'#f97316','مدرسه':'#0ea5e9','ناهار':'#eab308','صبحانه':'#10b981','استراحت':'#14b8a6','خواب':'#6366f1','بیدار شدن':'#ec4899'}
 const T0=today(),CUR=weekStart(T0),jy=g2j(...T0.split('-').map(Number))[0],G=j2g(jy,1,1),E2=j2g(jy+2,1,1),END=isoOf(new Date(E2[0],E2[1]-1,E2[2]))
@@ -27,8 +27,8 @@ export function Schedule(){
  const submit=async e=>{e.preventDefault();const{id,title,category,start_time,end_time,notes,on_date}=form;await save({...(id?{id}:{done_dates:[]}),title,category,start_time:start_time||null,end_time:end_time||null,notes:notes||null,on_date});setForm(null)}
  const lbl=w=>`${jl(w)} تا ${jl(addDays(w,6))}${w===CUR?' (هفته جاری)':addDays(w,6)<T0?' (منقضی)':''}`
  const Blk=({x,k})=>{const a=x.a,c=COL[a.category]||'#94a3b8',d=isD(a,k),h=(x.e-x.s)/60*H
-  return <button onClick={e=>{e.stopPropagation();setSel({a,k})}} className="absolute z-10 overflow-hidden rounded-md px-0.5 text-right leading-tight shadow-sm sm:rounded-lg sm:px-1" style={{top:(x.s-gs)/60*H+1,height:Math.max(20,h-2),right:`${100/x.n*x.i}%`,width:`calc(${100/x.n}% - 2px)`,background:c+'38',borderRight:`3px solid ${c}`}}>
-   <span className={`block break-words text-[9px] font-semibold sm:text-xs ${d?'line-through opacity-60':''}`}>{d&&'✓ '}{a.title}</span>{h>=44&&<span className="hidden text-[10px] text-slate-500 sm:block">{P(a.start_time)}</span>}</button>}
+  return <button onClick={e=>{e.stopPropagation();setSel({a,k})}} className="absolute z-10 overflow-hidden rounded-md px-0.5 text-right leading-tight shadow-sm sm:rounded-lg sm:px-1" style={{top:(x.s-gs)/60*H+1,height:Math.max(18,h-2),right:`${100/x.n*x.i}%`,width:`calc(${100/x.n}% - 2px)`,background:c+'38',borderRight:`3px solid ${c}`}}>
+   <span className={`block break-words text-[9px] font-semibold sm:text-xs ${d?'line-through opacity-60':''}`}>{d&&'✓ '}{a.title}</span>{h>=36&&<span className="hidden text-[10px] text-slate-500 sm:block">{P(a.start_time)}</span>}</button>}
  return <div className="space-y-3">
   <div className="card flex flex-wrap items-center gap-2"><button className="btn2" disabled={i<=0} onClick={()=>setWs(WEEKS[i-1])}><ChevronRight size={18}/></button>
    <select className="inp !w-auto min-w-0 flex-1" value={ws} onChange={e=>setWs(e.target.value)}>{WEEKS.map((w,j)=><option key={w} value={w}>هفته {nf.format(j+1)}: {lbl(w)}</option>)}</select>
